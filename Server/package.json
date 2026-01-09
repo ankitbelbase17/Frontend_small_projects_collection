@@ -1,0 +1,15 @@
+{
+  "name": "ankitserver",
+  "version": "1.0.0",
+  "description": "this is the first server i have created",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

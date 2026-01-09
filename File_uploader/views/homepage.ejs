@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing: border-box;
+    }
+    body{
+      display:flex;
+      align-items: center;
+      justify-content: center;
+      min-height:100vh;
+    }
+
+    .container{
+      background:#4379F2 ;
+      border:2px solid ;
+      border-radius: 4px;
+      width:400px;
+      box-shadow: 1px 2px rgba(0,0,0 0.1);
+      padding:30px 25px;
+    }
+
+    form{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input[type=file] {
+    padding-left:5px;
+    padding-right:5px;
+    border-radius:15px;
+    margin:15px;
+  }
+
+  img{
+    display:none;
+    
+  }
+  img.active{
+    display:block;
+    width:100px;
+    height:100px;
+    object-fit: cover;
+    margin:15px;
+  }
+  button{
+    margin:0;
+    padding:5px 10px;
+  }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FILEUPLOADS</title>
+</head>
+<body>
+  <div class="container">
+    <h2>You Can Choose Which File To Upload</h2>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="profileImage" id="fileInput"/>
+      <img id="previewImage"src="#" alt="previewImage">
+      <button type="submit">Upload</button>
+    </form>
+
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const imgPreview = document.getElementById("previewImage")
+
+
+      fileInput.addEventListener("change" , event =>{
+        const file = event.target.files[0];
+        imgPreview.classList.add("active");
+        if(file){
+          const reader = new FileReader();
+          reader.onload = function(e){
+            imgPreview.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        
+        } else {
+          imgPreview.src= "#";
+        }
+      });
+    </script>
+  </div>
+  </body>
+</html>

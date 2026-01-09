@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>Socket io is amazing </h2>
+  <input type="text" placeholder="Message Here" id="msg">
+  <button id="sendBtn">Send</button>
+  <div id="display-msg"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+
+    const socket = io()
+    const sendButton = document.getElementById('sendBtn')
+    const messageInput = document.getElementById('msg')
+    const parent = document.getElementById('display-msg')
+
+    sendButton.addEventListener('click' , e=>{
+      const message = messageInput.value;
+      socket.emit('user-message' , message)
+
+    })
+
+    socket.on('server-message' , message =>{
+      const p = document.createElement('p')
+      p.innerText = message
+      parent.appendChild(p);
+
+
+    })
+  </script>
+</body>
+</html>
